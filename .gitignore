@@ -1,0 +1,11 @@
+config.json
+cleanup_state.json
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
+
+# Local launchd plist (contains absolute paths)
+launchd/local.*.plist

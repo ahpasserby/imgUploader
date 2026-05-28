@@ -1,0 +1,13 @@
+{
+  "token": "YOUR_7BU_API_TOKEN",
+  "vault_path": "/absolute/path/to/your/obsidian/vault",
+  "api_url": "https://7bu.top/api/v1/upload",
+  "strategy_id": null,
+  "album_id": null,
+  "watch_recursive": false,
+  "delete_local_after_upload": true,
+  "html_template": "<img src=\"{url}\" alt=\"{alt}\" loading=\"lazy\" style=\"display:block;margin:1em auto;max-width:100%;height:auto;\" />",
+  "cleanup_enabled": false,
+  "cleanup_grace_days": 7,
+  "cleanup_interval_hours": 6
+}

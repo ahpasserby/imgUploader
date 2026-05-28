@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Template launchd agent for obsidian-7bu-uploader.
+
+  To install:
+    1. Copy this file to launchd/local.com.<your-name>.obsidian-7bu-uploader.plist
+       (the `local.` prefix is gitignored).
+    2. Replace {{PROJECT_DIR}} with the absolute path to this project folder.
+    3. Replace {{PYTHON}} with the absolute path to the python interpreter
+       that has `requests` and `watchdog` installed (run `which python3`).
+    4. cp launchd/local.*.plist ~/Library/LaunchAgents/
+    5. launchctl load ~/Library/LaunchAgents/local.<your-name>.obsidian-7bu-uploader.plist
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.example.obsidian-7bu-uploader</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>{{PYTHON}}</string>
+        <string>{{PROJECT_DIR}}/upload_images.py</string>
+    </array>
+    <key>WorkingDirectory</key>
+    <string>{{PROJECT_DIR}}</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PYTHONUNBUFFERED</key>
+        <string>1</string>
+    </dict>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>StandardOutPath</key>
+    <string>{{PROJECT_DIR}}/uploader.log</string>
+    <key>StandardErrorPath</key>
+    <string>{{PROJECT_DIR}}/uploader.log</string>
+</dict>
+</plist>
